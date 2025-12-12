@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<!DOCTYPE html>
+<head>
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<h1>Edit Profile</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        {{ form.first_name.label_tag }}<br>
+        {{ form.first_name }}
+        {{ form.first_name.errors }}
+    </p>
+    <p>
+        {{ form.last_name.label_tag }}<br>
+        {{ form.last_name }}
+        {{ form.last_name.errors }}
+    </p>
+    <p>
+        {{ form.email.label_tag }}<br>
+        {{ form.email }}
+        {{ form.email.errors }}
+    </p>
+    <p>
+        {{ form.password1.label_tag }}<br>
+        {{ form.password1 }}
+        {{ form.password1.errors }}
+    </p>
+    <p>
+        {{ form.password2.label_tag }}<br>
+        {{ form.password2 }}
+        {{ form.password2.errors }}
+    </p>
+    <button type="submit">Save</button>
+</form>
+<p><a href="/accounts/profile/view/">Back to Profile</a></p>
+</body>
+</html>

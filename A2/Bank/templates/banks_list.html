@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><title>All banks</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <h1>All banks</h1>
+  <ul>
+    {% for b in banks %}
+      <li>
+  <a href="{% url 'bank_details' b.id %}">{{ b.name }}</a> {{ b.inst_num }}
+</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">>
+<head>
+    <meta charset="utf-8"><title>{{ bank.name }}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <h1>{{ bank.name }}</h1>
+  <p>SWIFT: {{ bank.swift_code }}</p>
+  <p>Institution number: {{ bank.inst_num }}</p>
+  <p>Description: {{ bank.description }}</p>
+
+  <h2>Branches</h2>
+ <table style="border: 1px solid black; border-collapse: collapse;">
+    <thead>
+      <tr><th>Name</th><th>Transit</th><th>Address</th></tr>
+    </thead>
+    <tbody>
+      {% for br in branches %}
+      <tr>
+        <td>{{ br.name }}</td>
+        <td>{{ br.transit_num }}</td>
+        <td>{{ br.address }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3">No branches yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

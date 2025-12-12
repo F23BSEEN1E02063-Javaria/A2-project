@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add Bank</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<h1>Add Bank</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+        <p>
+            {{ field.label_tag }}<br>
+            {{ field }}
+            {{ field.errors }}
+        </p>
+    {% endfor %}
+    <button type="submit">Create Bank</button>
+</form>
+<p><a href="/banks/all/">Back to All Banks</a></p>
+</body>
+</html>

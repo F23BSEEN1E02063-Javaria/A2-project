@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <meta charset="utf-8">
+    <title>Home — Banking System</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to A2 Bank Management System</h1>
+
+        <h2>Accounts App</h2>
+        <ul>
+            <li><a href="/accounts/register/">Register User</a></li>
+            <li><a href="/accounts/login/">Login User</a></li>
+            <li><a href="/accounts/profile/view/">View Profile</a></li>
+            <li><a href="/accounts/profile/edit/">Edit Profile</a></li>
+            <li><a href="/accounts/logout/">Logout</a></li>
+        </ul>
+
+        <h2>Banks App</h2>
+        <ul>
+            <li><a href="/banks/all/">See All Banks</a></li>
+            <li><a href="/banks/add/">Add New Bank</a></li>
+            <li><a href="/banks/1/details/">Sample Bank Detail (ID 1)</a></li>
+            <li><a href="/banks/1/branches/add/">Add Branch to Bank (ID 1)</a></li>
+        </ul>
+    </div>
+</body>
+</html>

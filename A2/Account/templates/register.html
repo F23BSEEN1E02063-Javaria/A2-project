@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<h1>Register</h1>
+  <form method="post" action="">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+      <label>Username</label><br>
+      {{ form.username }}<br>
+      {{ form.username.errors }}
+    </div>
+    <div>
+      <label>Password</label><br>
+      {{ form.password1 }}<br>
+      {{ form.password1.errors }}
+    </div>
+    <div>
+      <label>Repeat Password</label><br>
+      {{ form.password2 }}<br>
+      {{ form.password2.errors }}
+    </div>
+    <div>
+      <label>Email</label><br>
+      {{ form.email }}<br>
+      {{ form.email.errors }}
+    </div>
+    <div>
+      <label>First name</label><br>
+      {{ form.first_name }}<br>
+      {{ form.first_name.errors }}
+    </div>
+    <div>
+      <label>Last name</label><br>
+      {{ form.last_name }}<br>
+      {{ form.last_name.errors }}
+    </div>
+    <div><button type="submit">Register</button></div>
+  </form>
+</body>
+</html>

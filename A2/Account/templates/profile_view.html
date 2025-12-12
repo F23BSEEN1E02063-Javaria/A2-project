@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<!DOCTYPE html>
+<head>
+    <title>Profile View</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<h1>Profile</h1>
+<pre>
+ID: {{ request.user.id }}
+Username: {{ request.user.username }}
+Email: {{ request.user.email }}
+First Name: {{ request.user.first_name }}
+Last Name: {{ request.user.last_name }}
+</pre>
+<p><a href="/accounts/profile/edit/">Edit Profile</a></p>
+<p><a href="/accounts/logout/">Logout</a></p>
+</body>
+</html>
